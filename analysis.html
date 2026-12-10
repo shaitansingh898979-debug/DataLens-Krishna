@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dataset Understanding — DataLensX</title>
+  <meta name="description" content="Understand your dataset: structure, column types, missing values, duplicates and basic data quality — analyzed locally in your browser." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/analysis.css" />
+</head>
+<body class="page-analysis">
+
+  <!-- Dashboard header -->
+  <header class="dash-header glass">
+    <div class="container dash-header-inner">
+      <a class="brand" href="index.html" aria-label="DataLensX home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="dashLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="8" fill="url(#dashLogoGrad)" opacity="0.18"/>
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#dashLogoGrad)" stroke-width="1.5"/>
+          <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#dashLogoGrad)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+      </a>
+
+      <div class="dash-title-block">
+        <h1>Dataset Understanding</h1>
+        <p class="dash-file">
+          <strong id="dash-file-name">dataset.csv</strong>
+          <span class="dot-sep" aria-hidden="true">&#183;</span>
+          <span id="dash-file-size">&mdash;</span>
+        </p>
+      </div>
+
+      <div class="dash-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">Back to Upload</a>
+        <a class="btn btn-primary btn-sm" href="cleaning.html">Continue to Data Cleaning &#8594;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dash-main">
+
+    <!-- Summary cards -->
+    <section class="summary-grid" aria-label="Dataset summary">
+      <article class="dcard summary-card">
+        <span class="sum-icon si-rows" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </span>
+        <div><p class="sum-label">Rows</p><p class="sum-value" id="sum-rows">0</p></div>
+      </article>
+      <article class="dcard summary-card">
+        <span class="sum-icon si-cols" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/></svg>
+        </span>
+        <div><p class="sum-label">Columns</p><p class="sum-value" id="sum-cols">0</p></div>
+      </article>
+      <article class="dcard summary-card">
+        <span class="sum-icon si-missing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5"/><circle cx="12" cy="15.8" r="0.4"/></svg>
+        </span>
+        <div><p class="sum-label">Missing Values</p><p class="sum-value" id="sum-missing">0</p></div>
+      </article>
+      <article class="dcard summary-card">
+        <span class="sum-icon si-dups" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>
+        </span>
+        <div><p class="sum-label">Duplicate Rows</p><p class="sum-value" id="sum-dups">0</p></div>
+      </article>
+    </section>
+
+    <!-- Quality + profile -->
+    <section class="grid-2">
+      <article class="dcard">
+        <h2 class="sec-title">Data Quality</h2>
+        <div class="quality-body">
+          <div class="quality-score-block">
+            <p class="quality-score"><span id="quality-score">0</span>%</p>
+            <p class="quality-verdict" id="quality-verdict">&mdash;</p>
+          </div>
+          <div class="quality-meter-wrap">
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Data quality score" id="quality-bar-track">
+              <span class="bar-fill" id="quality-bar"></span>
+            </div>
+            <div class="quality-chips" id="quality-chips"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dcard">
+        <h2 class="sec-title">Dataset Profile</h2>
+        <div class="profile-grid" id="profile-grid"></div>
+      </article>
+    </section>
+
+    <!-- Column analysis -->
+    <section class="dcard">
+      <h2 class="sec-title">Column Analysis</h2>
+      <p class="section-note">Column names, detected data types, missing values and uniqueness for every column in the dataset.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col" class="num">Non-Null</th><th scope="col" class="num">Missing</th><th scope="col">Missing Share</th><th scope="col" class="num">Unique</th></tr>
+          </thead>
+          <tbody id="col-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section class="dcard">
+      <h2 class="sec-title">Dataset Preview</h2>
+      <p class="preview-caption" id="preview-caption"></p>
+      <div class="tbl-wrap preview-wrap">
+        <table class="tbl tbl-preview">
+          <thead id="preview-head"></thead>
+          <tbody id="preview-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Data quality notes -->
+    <section class="dcard">
+      <h2 class="sec-title">Data Quality Notes</h2>
+      <ul class="insights-list" id="insights-list"></ul>
+    </section>
+
+    <!-- Continue workflow -->
+    <section class="cta-row anim-rise">
+      <div>
+        <h2 class="cta-title">Dataset understood.</h2>
+        <p class="cta-sub">Next step: inspect and fix missing values, duplicates, type problems and messy text in the cleaning workspace.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="cleaning.html">Continue to Data Cleaning &#8594;</a>
+    </section>
+
+    <p class="dash-footer-note">&#128274; Analyzed locally in your browser with the frontend engine &#8212; nothing was uploaded to a server.</p>
+
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/analysis.js"></script>
+</body>
+</html>
