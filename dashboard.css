@@ -1,0 +1,293 @@
+/* ==========================================================================
+   DataLensX — dashboard.css  (PHASE 4C — FINAL PRESENTATION LAYER)
+   Builds on style.css tokens + eda.css shared components.
+   ========================================================================== */
+
+body.page-dash {
+  min-height: 100vh;
+}
+
+.dash-main {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+/* ---------- Hero ---------- */
+.dash-hero {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(56, 189, 248, 0.35);
+  background:
+    radial-gradient(900px 320px at -10% -60%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(700px 300px at 110% -40%, rgba(56, 189, 248, 0.14), transparent 55%),
+    var(--panel);
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.hero-glyph {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+.dash-hero-body { min-width: 0; }
+
+.dash-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.dash-hero-sub {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.pdf-status {
+  font-size: 0.78rem;
+  color: #6ee7b7;
+}
+
+.pdf-status.pdf-error { color: #fda4af; }
+
+/* ---------- Dataset Health ---------- */
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+}
+
+.health-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  min-width: 0;
+}
+
+.health-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  margin-bottom: 0.4rem;
+}
+
+.health-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.health-value .hv-arrow { color: var(--text-faint); font-weight: 500; }
+.health-value.hv-good { color: #6ee7b7; }
+.health-value .hv-up  { color: #6ee7b7; font-size: 0.8em; margin-left: 0.3rem; }
+
+.health-sub {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+/* quality progress bar inside health card */
+.quality-track {
+  margin-top: 0.5rem;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.quality-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 0.8s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quality-fill { transition: none; }
+}
+
+/* ---------- Statistical Highlights ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.9rem;
+}
+
+.stat-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.05rem;
+  background:
+    linear-gradient(160deg, rgba(139, 92, 246, 0.06), transparent 60%),
+    rgba(255, 255, 255, 0.02);
+  min-width: 0;
+}
+
+.stat-block-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.stat-rows { display: grid; gap: 0.35rem; }
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.stat-row .k { flex-shrink: 0; }
+.stat-row .v {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Conclusion ---------- */
+.conclusion-card {
+  border-color: rgba(52, 211, 153, 0.35);
+  background:
+    radial-gradient(700px 260px at 90% -50%, rgba(52, 211, 153, 0.1), transparent 60%),
+    var(--panel);
+}
+
+.conclusion-body p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.conclusion-body p + p { margin-top: 0.6rem; }
+
+.conclusion-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+/* ---------- No-data state ---------- */
+#dash-hero.hero-warn {
+  border-color: rgba(252, 211, 77, 0.45);
+}
+#dash-hero.hero-warn .hero-glyph {
+  border-color: rgba(252, 211, 77, 0.55);
+  background: rgba(252, 211, 77, 0.12);
+  color: var(--warn);
+}
+
+/* ---------- Complete Data Analysis CTA (Phase 5) ---------- */
+.btn-complete {
+  position: relative;
+  background: linear-gradient(92deg, #34d399 0%, #38bdf8 55%, #8b5cf6 110%);
+  border: none;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btn-complete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 42px rgba(56, 189, 248, 0.4), 0 0 24px rgba(139, 92, 246, 0.25);
+}
+.btn-complete .bc-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em; height: 1.35em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  font-size: 0.72em;
+  color: #06121c;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Business Insights ---------- */
+.bi-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.bi-card {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  transition: border-color 0.2s var(--ease);
+}
+.bi-card:hover { border-color: rgba(56, 189, 248, 0.35); }
+.bi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0 0 0.3rem;
+}
+.bi-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display), var(--font-body);
+}
+.bi-detail {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .dash-actions { width: 100%; }
+  .dash-actions .btn { flex: 1; justify-content: center; text-align: center; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .health-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .bi-grid { grid-template-columns: 1fr; }
+}

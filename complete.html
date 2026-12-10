@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Complete — DataLensX</title>
+  <meta name="description" content="DataLensX analysis complete: your dataset was cleaned, analyzed and transformed into decision-ready insights — entirely on your device." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/complete.css" />
+</head>
+<body class="page-done">
+
+  <!-- Floating background elements -->
+  <div class="done-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid-fade"></span>
+  </div>
+
+  <main class="container done-main">
+
+    <!-- Success badge -->
+    <div class="done-badge-wrap anim-pop">
+      <span class="done-halo" aria-hidden="true"></span>
+      <svg class="done-check" viewBox="0 0 96 96" role="img" aria-label="Analysis completed successfully">
+        <defs>
+          <linearGradient id="doneRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <circle class="dc-ring" cx="48" cy="48" r="42" fill="none"
+                stroke="url(#doneRing)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle class="dc-core" cx="48" cy="48" r="33" fill="rgba(52,211,153,0.08)" stroke="none"/>
+        <path class="dc-tick" d="M31 49l12 12 22-26" fill="none"
+              stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Headline -->
+    <header class="done-head">
+      <h1 class="anim-up d1">Data Analysis Complete<span class="done-bang">!</span></h1>
+      <p class="done-sub anim-up d2">Your dataset has been successfully cleaned, analyzed,
+         and transformed into meaningful insights.</p>
+    </header>
+
+    <!-- Completion summary -->
+    <section class="done-card glass anim-up d3" aria-label="Completion summary">
+      <h2 class="done-card-title">Journey Summary</h2>
+      <ul class="done-list">
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Dataset processed</span></li>
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Data cleaning completed</span></li>
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Exploratory analysis completed</span></li>
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Statistical analysis completed</span></li>
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Insights generated</span></li>
+        <li class="done-item"><span class="di-check" aria-hidden="true">&#10003;</span><span>Dashboard completed</span></li>
+      </ul>
+      <div class="done-stats" id="done-stats"></div>
+      <p class="done-stamp" id="done-stamp" hidden></p>
+    </section>
+
+    <!-- Final actions -->
+    <div class="done-actions anim-up d4">
+      <button type="button" class="btn btn-primary btn-lg" id="start-new-btn">&#8635; Start New Analysis</button>
+      <a class="btn btn-ghost btn-lg" href="dashboard.html">&#8592; Back to Dashboard</a>
+    </div>
+
+    <p class="dash-footer-note">&#128274; Your data never left this device &#8212; every step ran locally in your browser.</p>
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/complete.js"></script>
+</body>
+</html>

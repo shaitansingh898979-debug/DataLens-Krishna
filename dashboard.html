@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Dashboard — DataLensX</title>
+  <meta name="description" content="DataLensX final dashboard: decision-ready KPIs, insights, visualizations and an automatically generated analysis report." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/eda.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="page-dash">
+
+  <!-- Header -->
+  <header class="dash-header glass">
+    <div class="container dash-header-inner">
+      <a class="brand" href="index.html" aria-label="DataLensX home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="dashLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="8" fill="url(#dashLogoGrad)" opacity="0.18"/>
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#dashLogoGrad)" stroke-width="1.5"/>
+          <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#dashLogoGrad)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+      </a>
+
+      <div class="dash-title-block">
+        <h1>DataLensX Intelligent Dashboard</h1>
+        <p class="dash-file">
+          <strong id="dash-file-name">&mdash;</strong>
+          <span class="dot-sep" aria-hidden="true">&#183;</span>
+          <span id="dash-file-meta"></span>
+        </p>
+      </div>
+
+      <div class="dash-actions">
+        <a class="btn btn-ghost btn-sm" href="eda.html">&#8592; Detailed Analysis</a>
+        <a class="btn btn-ghost btn-sm" href="cleaning.html">Cleaning</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dash-main">
+
+    <!-- Hero -->
+    <section class="dcard dash-hero" id="dash-hero">
+      <p class="hero-glyph" id="hero-icon" aria-hidden="true">&#9670;</p>
+      <div class="dash-hero-body">
+        <h2 class="dash-hero-title">Your data, understood automatically.</h2>
+        <p class="dash-hero-sub" id="hero-sub">Assembling your decision-ready summary&hellip;</p>
+        <div class="status-chips" id="hero-chips">
+          <span class="chip chip-ok"><span aria-hidden="true">&#10003;</span> Cleaned</span>
+          <span class="chip chip-ok"><span aria-hidden="true">&#10003;</span> Analyzed</span>
+          <span class="chip chip-ok"><span aria-hidden="true">&#10003;</span> Insights Generated</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-download-pdf" disabled>&#8675; Preparing Report&hellip;</button>
+          <p class="pdf-status" id="pdf-status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Automatic KPIs -->
+    <section class="dcard" id="sec-kpi">
+      <h2 class="sec-title">Key Metrics</h2>
+      <p class="section-note">Chosen automatically from your dataset &mdash; nothing to configure.</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- Dataset Health -->
+    <section class="dcard" id="sec-health">
+      <h2 class="sec-title">Dataset Health</h2>
+      <p class="section-note">Measured during automatic cleaning (Phase results &mdash; not estimates).</p>
+      <div class="health-grid" id="health-grid"></div>
+    </section>
+
+    <!-- Key Insights -->
+    <section class="dcard" id="sec-insights">
+      <h2 class="sec-title">Key Insights</h2>
+      <p class="section-note">The strongest findings across relationships, trends, groups and distributions.</p>
+      <div class="insight-cards" id="insight-cards"></div>
+    </section>
+
+    <!-- Important Visualizations -->
+    <section class="dcard" id="sec-viz">
+      <h2 class="sec-title">Important Visualizations</h2>
+      <p class="section-note">The highest-priority charts from the full analysis.</p>
+      <div class="viz-grid" id="viz-top-grid"></div>
+    </section>
+
+    <!-- Statistical Highlights -->
+    <section class="dcard" id="sec-stats">
+      <h2 class="sec-title">Statistical Highlights</h2>
+      <p class="section-note">Compact view of the primary variables. Full tables live in Detailed Analysis.</p>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- Business Insights -->
+    <section class="dcard" id="sec-business" hidden>
+      <h2 class="sec-title">Business Insights</h2>
+      <p class="section-note">Automatically detected metrics from your dataset &mdash; calculated from actual data.</p>
+      <div class="bi-grid" id="business-insights-body"></div>
+    </section>
+
+    <!-- Key Relationships -->
+    <section class="dcard" id="sec-relations" hidden>
+      <h2 class="sec-title">Key Relationships</h2>
+      <ul class="find-list" id="relations-list"></ul>
+    </section>
+
+    <!-- Trend Summary -->
+    <section class="dcard" id="sec-trend" hidden>
+      <h2 class="sec-title">Trend Summary</h2>
+      <div id="trend-summary"></div>
+    </section>
+
+    <!-- Potential Outliers -->
+    <section class="dcard" id="sec-outliers" hidden>
+      <h2 class="sec-title">Potential Outliers</h2>
+      <p class="section-note">Flagged by the IQR rule and retained for review &mdash; never auto-deleted.</p>
+      <ul class="find-list" id="outlier-list"></ul>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="dcard conclusion-card" id="sec-conclusion">
+      <h2 class="sec-title">DataLensX Conclusion</h2>
+      <div class="conclusion-body" id="conclusion-body"></div>
+    </section>
+
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg btn-complete" href="complete.html"><span class="bc-check" aria-hidden="true">&#10003;</span>Complete Data Analysis</a>
+      <a class="btn btn-primary btn-lg" href="eda.html">&#8592; Explore Full Analysis</a>
+      <a class="btn btn-ghost btn-lg" href="cleaning.html">Review Cleaning Steps</a>
+    </div>
+
+    <p class="dash-footer-note">&#128274; Everything on this page was computed locally from your dataset &#8212; no data left this device.</p>
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/eda.js"></script>
+  <script src="js/eda-viz.js"></script>
+  <script src="js/report-pdf.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

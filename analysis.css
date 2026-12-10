@@ -1,0 +1,560 @@
+/* ==========================================================================
+   DataLensX — analysis.css (Phase 2)
+   Dataset analysis dashboard.
+   ========================================================================== */
+
+body.page-analysis {
+  min-height: 100vh;
+}
+
+/* ---------- Root container (Analysis / Data Understanding only) ----------
+   Uses the shared .container from style.css
+   (width: min(var(--container-w), 100% - 2.5rem); margin-inline: auto),
+   exactly like the Cleaning page, so the header and the main content share
+   identical horizontal boundaries and stay centered at every zoom level.
+
+   This page only adds grid-level guards: an explicit single-column track
+   (minmax(0, 1fr)) and min-width:0 on every child, so no section (tables,
+   CTA buttons, cards, summary cards) can ever widen the dashboard beyond
+   the container and spill/clip past the right edge. */
+body.page-analysis .dash-main {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+body.page-analysis .dash-main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.page-analysis .dash-main .dcard {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- Header ---------- */
+.dash-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+  overflow-x: hidden;
+}
+
+.dash-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dash-title-block {
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+.dash-title-block h1 {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.dash-file {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dash-file strong {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dot-sep {
+  margin: 0 0.35rem;
+}
+
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dash-actions .btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* ---------- Layout ---------- */
+.dash-main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- Cards ---------- */
+.dcard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.sec-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+}
+
+/* ---------- Summary cards ---------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.15rem 1.3rem;
+  min-width: 0;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.sum-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.sum-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.si-rows    { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+.si-cols    { color: #a78bfa; background: rgba(167, 139, 250, 0.12); }
+.si-missing { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+.si-dups    { color: #f472b6; background: rgba(244, 114, 182, 0.12); }
+
+.sum-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.sum-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .summary-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Data Quality ---------- */
+.quality-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.quality-score {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ease);
+}
+
+.quality-score.q-good      { color: var(--success); }
+.quality-score.q-warn      { color: var(--warn); }
+.quality-score.q-bad       { color: var(--danger); }
+
+.quality-verdict {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.quality-verdict.q-good { color: var(--success); }
+.quality-verdict.q-warn { color: var(--warn); }
+.quality-verdict.q-bad  { color: var(--danger); }
+
+.bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.15);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--grad-accent);
+  transition: width 0.9s var(--ease);
+}
+
+.bar-fill.q-warn { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+.bar-fill.q-bad  { background: linear-gradient(90deg, #fb7185, #ef4444); }
+
+.quality-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.q-chip {
+  font-size: 0.74rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.q-chip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.q-chip.is-bad  { border-color: rgba(239, 68, 68, 0.45); color: #fda4af; }
+.q-chip.is-warn { border-color: rgba(251, 191, 36, 0.4); color: #fcd34d; }
+.q-chip.is-ok   { border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+
+/* ---------- Profile grid ---------- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.p-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.85rem 0.95rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.p-item.pi-accent { border-color: rgba(56, 189, 248, 0.35); }
+.p-item.pi-violet { border-color: rgba(167, 139, 250, 0.35); }
+.p-item.pi-green  { border-color: rgba(52, 211, 153, 0.35); }
+
+.p-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+  margin-bottom: 0.3rem;
+}
+
+.p-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quality-body { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+
+/* ---------- Tables ---------- */
+.tbl-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 620px;
+}
+
+.tbl th,
+.tbl td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tbl thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.tbl tbody tr {
+  transition: background-color 0.15s var(--ease);
+}
+
+.tbl tbody tr:hover {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.tbl .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-name-cell {
+  font-weight: 600;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.type-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+
+.tb-numeric { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.08); }
+.tb-text    { color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); background: rgba(147, 197, 253, 0.08); }
+.tb-date    { color: #c4b5fd; border-color: rgba(196, 181, 253, 0.35); background: rgba(196, 181, 253, 0.08); }
+.tb-boolean { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); background: rgba(252, 211, 77, 0.08); }
+.tb-unknown { color: var(--text-faint); border-color: var(--border-strong); background: rgba(148, 163, 184, 0.08); }
+
+.miss-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 130px;
+}
+
+.miss-track {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.miss-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  transition: width 0.7s var(--ease);
+}
+
+.miss-fill.f-ok   { background: var(--success); }
+.miss-fill.f-warn { background: var(--warn); }
+.miss-fill.f-bad  { background: var(--danger); }
+
+.miss-pct {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  width: 44px;
+  text-align: right;
+}
+
+.empty-note {
+  font-size: 0.88rem;
+  color: var(--text-faint);
+  padding: 1rem 0;
+}
+
+/* ---------- Preview table ---------- */
+.preview-caption {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  margin-bottom: 0.8rem;
+}
+
+.preview-wrap {
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.tbl-preview {
+  min-width: 640px;
+}
+
+.tbl-preview thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ---------- Insights ---------- */
+.insights-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.insight-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.insight-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ins-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ins-ok   { color: #6ee7b7; background: rgba(52, 211, 153, 0.12); }
+.ins-warn { color: #fcd34d; background: rgba(252, 211, 77, 0.12); }
+.ins-info { color: #93c5fd; background: rgba(147, 197, 253, 0.12); }
+
+/* ---------- Section note ---------- */
+.section-note {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Continue workflow CTA ---------- */
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(139, 92, 246, 0.09));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(1.4rem, 4vw, 2rem);
+}
+
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  margin-bottom: 0.35rem;
+}
+
+.cta-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+/* ---------- Footer note ---------- */
+.dash-footer-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+/* ---------- Responsive header ---------- */
+@media (max-width: 720px) {
+  .dash-actions {
+    width: 100%;
+  }
+  .dash-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* ---------- Narrow-phone responsive ---------- */
+@media (max-width: 680px) {
+  .dash-header-inner {
+    gap: 0.7rem;
+  }
+  .dash-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .dash-actions .btn {
+    flex: 1 1 100%;
+    white-space: normal;
+    min-height: 2.6rem;
+  }
+  .summary-card { padding: 0.9rem 1rem; }
+  .sum-icon { width: 38px; height: 38px; }
+  .cta-row { flex-direction: column; text-align: center; }
+  .cta-row .btn { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .quality-body { gap: 0.8rem; }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyzing Your Dataset — DataLensX</title>
+  <meta name="description" content="DataLensX is analyzing your dataset locally in your browser." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/analyzing.css" />
+</head>
+<body class="page-analyzing">
+
+  <div class="az-glow az-glow-a" aria-hidden="true"></div>
+  <div class="az-glow az-glow-b" aria-hidden="true"></div>
+
+  <main class="analyzing-screen">
+    <section class="analyzing-card glass" aria-live="polite">
+
+      <header class="az-brand">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="azLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="8" fill="url(#azLogoGrad)" opacity="0.18"/>
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#azLogoGrad)" stroke-width="1.5"/>
+          <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#azLogoGrad)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+      </header>
+
+      <h1 class="az-title" id="az-title">Analyzing Your Dataset</h1>
+
+      <div class="file-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>
+        <div class="file-chip-meta">
+          <strong id="az-file-name">dataset.csv</strong>
+          <span id="az-file-size">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-top">
+          <span class="progress-step-label"><span class="spinner spinner-sm" aria-hidden="true"></span><span id="az-step">Reading dataset</span></span>
+          <span class="progress-percent" id="az-percent">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Analysis progress" id="az-bar-track">
+          <span class="bar-fill" id="az-bar"></span>
+        </div>
+      </div>
+
+      <ol class="az-steps" id="az-steps" aria-label="Processing steps"></ol>
+
+      <p class="az-footnote">&#128274; Analysis runs locally in your browser — your file never leaves this device.</p>
+
+    </section>
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/analyzing.js"></script>
+</body>
+</html>

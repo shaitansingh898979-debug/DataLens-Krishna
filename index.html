@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataLensX — Turn Your Data Into Insights</title>
+  <meta name="description" content="DataLensX is a privacy-first analytics platform. Upload a CSV or Excel file and get automatic cleaning, analysis, charts and explainable insights — no code required." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+
+      <a class="brand" href="#home" aria-label="DataLensX home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="8" fill="url(#logoGrad)" opacity="0.18"/>
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#upload" class="nav-link">Analyze</a></li>
+          <li><a href="#privacy" class="nav-link">Privacy</a></li>
+        </ul>
+        <div class="nav-links-cta">
+          <a href="#upload" class="btn btn-primary btn-block">Start Analyzing</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#upload" class="btn btn-primary">Start Analyzing</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+      </div>
+
+      <div class="container hero-inner">
+
+        <div class="hero-copy reveal">
+          <p class="hero-badge"><span aria-hidden="true">🔐</span> Privacy-first analytics</p>
+          <h1 class="hero-title">Turn Your Data Into&nbsp;<span class="grad-text">Insights.</span></h1>
+          <p class="hero-sub">
+            Upload your dataset. DataLensX automatically cleans, analyzes and
+            visualizes your data — without requiring you to write code.
+          </p>
+          <div class="hero-cta">
+            <a href="#upload" class="btn btn-primary btn-lg">Start Analyzing</a>
+            <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+          </div>
+          <p class="hero-note">No installation · Works with CSV &amp; Excel · Explainable results</p>
+        </div>
+
+        <div class="dash-preview reveal d-2" aria-label="Preview of the DataLensX dashboard (illustrative)">
+          <div class="dash-window glass">
+
+            <div class="dash-header">
+              <span class="dot dot-red" aria-hidden="true"></span>
+              <span class="dot dot-yellow" aria-hidden="true"></span>
+              <span class="dot dot-green" aria-hidden="true"></span>
+              <span class="dash-title">datalensx · overview</span>
+              <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Preview</span>
+            </div>
+
+            <div class="dash-body">
+
+              <div class="kpi-row">
+                <div class="kpi">
+                  <span class="kpi-label">Revenue</span>
+                  <span class="stat kpi-value" data-target="124.8" data-decimals="1" data-prefix="$" data-suffix="K">$124.8K</span>
+                  <span class="kpi-delta up stat-delta" data-target="18.4" data-decimals="1" data-prefix="+" data-suffix="%">+18.4%</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Data Quality</span>
+                  <span class="stat kpi-value" data-target="94" data-decimals="0" data-suffix="%">94%</span>
+                  <span class="meter" role="presentation"><span class="meter-fill"></span></span>
+                </div>
+              </div>
+
+              <div class="chart-card chart-line">
+                <p class="chart-label">Monthly revenue trend</p>
+                <svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+                    </linearGradient>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/>
+                      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="gridlines">
+                    <line x1="0" y1="30"  x2="320" y2="30"/>
+                    <line x1="0" y1="65"  x2="320" y2="65"/>
+                    <line x1="0" y1="100" x2="320" y2="100"/>
+                  </g>
+                  <path class="line-area" fill="url(#areaGrad)"
+                    d="M0,112 C30,102 52,114 78,98 C104,82 118,94 144,76 C170,58 190,72 216,54 C242,37 268,50 320,20 L320,140 L0,140 Z"/>
+                  <path class="line-path" pathLength="1" fill="none" stroke="url(#lineGrad)" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    d="M0,112 C30,102 52,114 78,98 C104,82 118,94 144,76 C170,58 190,72 216,54 C242,37 268,50 320,20"/>
+                  <circle class="line-end-dot" cx="320" cy="20" r="4"/>
+                </svg>
+              </div>
+
+              <div class="chart-card chart-bars">
+                <p class="chart-label">Sales by category</p>
+                <div class="bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="insight-mini">
+                <span class="spark" aria-hidden="true">✦</span>
+                <p><strong>Insight:</strong> “Revenue increased significantly this quarter.”</p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="float-chip glass" aria-hidden="true">✓ 12 issues auto-fixed</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TRUST / USP STRIP ================= -->
+    <section class="usps" aria-label="Why DataLensX">
+      <div class="container usp-grid">
+
+        <article class="usp-card reveal">
+          <span class="usp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 9.5C8 19.4 5 15.4 5 11V6l7-3z"/><path d="M12 8v4"/><circle cx="12" cy="14.6" r="0.4"/></svg>
+          </span>
+          <h3>Privacy First</h3>
+          <p>Your data is designed to remain private. DataLensX avoids unnecessary permanent storage of uploaded datasets.</p>
+        </article>
+
+        <article class="usp-card reveal d-1">
+          <span class="usp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          </span>
+          <h3>Automatic Analysis</h3>
+          <p>Upload your file and let DataLensX determine what should be cleaned, analyzed and visualized.</p>
+        </article>
+
+        <article class="usp-card reveal d-2">
+          <span class="usp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/><path d="M8.2 11l2 2 3.6-4"/></svg>
+          </span>
+          <h3>Transparent Insights</h3>
+          <p>Understand why an insight was generated instead of receiving unexplained black-box results.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="features">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Everything You Need To Understand Your&nbsp;Data</h2>
+          <p>From messy raw files to confident decisions — one workspace covers the whole journey.</p>
+        </header>
+
+        <div class="feature-grid">
+
+          <article class="feature-card reveal">
+            <span class="feature-num" aria-hidden="true">01</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg>
+            </span>
+            <h3>Smart Data Cleaning</h3>
+            <p>Automatically identify missing values, duplicates, incorrect data types and potential outliers.</p>
+          </article>
+
+          <article class="feature-card reveal d-1">
+            <span class="feature-num" aria-hidden="true">02</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/><path d="M8 13.5v-2M11 13.5V8M14 13.5v-3.5"/></svg>
+            </span>
+            <h3>Automatic Analysis</h3>
+            <p>Analyze numerical, categorical and date-based data automatically.</p>
+          </article>
+
+          <article class="feature-card reveal d-2">
+            <span class="feature-num" aria-hidden="true">03</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 20v-7M12 20V5M19 20v-10"/><path d="M3 20h18"/></svg>
+            </span>
+            <h3>Intelligent Charts</h3>
+            <p>Generate appropriate visualizations based on the structure of the dataset.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-num" aria-hidden="true">04</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M18 5H6.5L13 12l-6.5 7H18"/></svg>
+            </span>
+            <h3>Statistical Insights</h3>
+            <p>Calculate useful statistics and relationships within the dataset.</p>
+          </article>
+
+          <article class="feature-card reveal d-1">
+            <span class="feature-num" aria-hidden="true">05</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4c4.5 0 7.5 4 8.3 7.4a1 1 0 010 .6C19.5 16 16.5 20 12 20s-7.5-4-8.3-8a1 1 0 010-.6C4.5 8 7.5 4 12 4z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <h3>Explainable Results</h3>
+            <p>Show the evidence and calculations behind important findings.</p>
+          </article>
+
+          <article class="feature-card reveal d-2">
+            <span class="feature-num" aria-hidden="true">06</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M9.5 20.5v-11"/></svg>
+            </span>
+            <h3>One Powerful Dashboard</h3>
+            <p>Keep cleaning, analysis, charts and insights together in one workspace.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="eyebrow">How It Works</p>
+          <h2>From Raw File To Real Understanding</h2>
+          <p>Five automatic steps. Zero configuration required from you.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-dot" aria-hidden="true">01</span>
+            <div class="step-body">
+              <h3>Upload</h3>
+              <p>Drop your CSV or Excel file.</p>
+            </div>
+          </li>
+          <li class="step reveal d-1">
+            <span class="step-dot" aria-hidden="true">02</span>
+            <div class="step-body">
+              <h3>Clean</h3>
+              <p>DataLensX identifies and handles data quality issues.</p>
+            </div>
+          </li>
+          <li class="step reveal d-2">
+            <span class="step-dot" aria-hidden="true">03</span>
+            <div class="step-body">
+              <h3>Analyze</h3>
+              <p>Statistics and patterns are automatically detected.</p>
+            </div>
+          </li>
+          <li class="step reveal d-3">
+            <span class="step-dot" aria-hidden="true">04</span>
+            <div class="step-body">
+              <h3>Visualize</h3>
+              <p>Relevant charts are selected automatically.</p>
+            </div>
+          </li>
+          <li class="step reveal d-4">
+            <span class="step-dot" aria-hidden="true">05</span>
+            <div class="step-body">
+              <h3>Understand</h3>
+              <p>Receive important findings with transparent explanations.</p>
+            </div>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- ================= AUTOMATIC ANALYTICS SHOWCASE ================= -->
+    <section class="section" id="showcase">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="eyebrow">Automatic Analytics</p>
+          <h2>You Don’t Need To Know What Chart To&nbsp;Make</h2>
+          <p>DataLensX examines your dataset and determines which visualizations are useful.</p>
+        </header>
+
+        <div class="workspace glass reveal d-1" role="img" aria-label="Illustrative preview of a DataLensX analysis workspace">
+
+          <div class="ws-header">
+            <span class="dot dot-red" aria-hidden="true"></span>
+            <span class="dot dot-yellow" aria-hidden="true"></span>
+            <span class="dot dot-green" aria-hidden="true"></span>
+            <span class="ws-tabs" aria-hidden="true">
+              <span class="ws-tab active">Overview</span>
+              <span class="ws-tab">Cleaning</span>
+              <span class="ws-tab">Charts</span>
+              <span class="ws-tab">Insights</span>
+            </span>
+            <span class="ws-file">sales_2026.csv</span>
+          </div>
+
+          <div class="ws-kpis">
+            <div class="ws-kpi">
+              <span class="ws-kpi-label">Rows analyzed</span>
+              <span class="stat ws-kpi-value" data-target="12480" data-decimals="0" data-suffix="">12,480</span>
+            </div>
+            <div class="ws-kpi">
+              <span class="ws-kpi-label">Issues fixed</span>
+              <span class="stat ws-kpi-value" data-target="236" data-decimals="0" data-suffix="">236</span>
+            </div>
+            <div class="ws-kpi">
+              <span class="ws-kpi-label">Charts suggested</span>
+              <span class="stat ws-kpi-value" data-target="9" data-decimals="0" data-suffix="">9</span>
+            </div>
+          </div>
+
+          <div class="ws-grid">
+
+            <figure class="panel panel-bars">
+              <figcaption>Sales by day <span class="auto-tag">auto-selected</span></figcaption>
+              <div class="bars bars-lg" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div class="axis" aria-hidden="true">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </figure>
+
+            <figure class="panel panel-line">
+              <figcaption>Quarterly growth <span class="auto-tag">auto-selected</span></figcaption>
+              <svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="wsLineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/>
+                  </linearGradient>
+                </defs>
+                <g class="gridlines">
+                  <line x1="0" y1="30" x2="300" y2="30"/>
+                  <line x1="0" y1="65" x2="300" y2="65"/>
+                  <line x1="0" y1="100" x2="300" y2="100"/>
+                </g>
+                <path class="line-path line-path-alt" pathLength="1" fill="none" stroke="url(#wsLineGrad)" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round"
+                  d="M0,104 C25,96 45,108 70,88 C95,68 110,84 140,66 C170,48 185,62 215,42 C245,24 270,36 300,14"/>
+                <circle class="line-end-dot dot-green-stroke" cx="300" cy="14" r="4"/>
+              </svg>
+            </figure>
+
+            <figure class="panel panel-donut">
+              <figcaption>Customer mix <span class="auto-tag">auto-selected</span></figcaption>
+              <div class="donut-wrap">
+                <div class="donut" role="img" aria-label="Donut chart: returning customers 62%, new customers 24%, other 14%">
+                  <span class="donut-hole"><strong>62%</strong><small>top segment</small></span>
+                </div>
+                <ul class="legend" aria-hidden="true">
+                  <li><span class="swatch swatch-a"></span>Returning · 62%</li>
+                  <li><span class="swatch swatch-b"></span>New · 24%</li>
+                  <li><span class="swatch swatch-c"></span>Other · 14%</li>
+                </ul>
+              </div>
+            </figure>
+
+            <div class="ws-insight">
+              <span class="spark" aria-hidden="true">✦</span>
+              <p>
+                <strong>Detected pattern:</strong> weekend sales consistently outperform weekdays by ~32%.
+                <span class="ws-evidence">Based on day-of-week averages across 12,480 rows.</span>
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= NO BLACK BOX / EXPLAINABILITY ================= -->
+    <section class="section section-alt" id="explainability">
+      <div class="container explain-inner">
+
+        <div class="explain-copy reveal">
+          <p class="eyebrow">No Black Box</p>
+          <h2>Not Just An Answer.<br />The Evidence Behind&nbsp;It.</h2>
+          <p>
+            Every insight DataLensX generates can be opened up: you see exactly which
+            values were used, how they combine, and what the result means.
+          </p>
+          <ul class="check-list">
+            <li>Inputs shown next to every finding</li>
+            <li>Calculations written in plain arithmetic</li>
+            <li>No hidden scoring or mystery formulas</li>
+          </ul>
+        </div>
+
+        <div class="explain-demo reveal d-2">
+          <article class="insight-box glass">
+            <p class="tag">Insight</p>
+            <blockquote class="insight-quote">“Revenue increased by 18.4%.”</blockquote>
+
+            <button type="button" class="btn btn-outline btn-block" id="explain-btn"
+                    aria-expanded="false" aria-controls="explain-panel">
+              How was this calculated?
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <div class="explain-panel" id="explain-panel" aria-hidden="true">
+              <div class="explain-panel-inner">
+                <dl class="calc-table">
+                  <div class="calc-row">
+                    <dt>Previous Revenue</dt>
+                    <dd>$105,400</dd>
+                  </div>
+                  <div class="calc-row">
+                    <dt>Current Revenue</dt>
+                    <dd>$124,800</dd>
+                  </div>
+                  <div class="calc-row calc-formula">
+                    <dt>Calculation</dt>
+                    <dd><code>(124800 − 105400) / 105400 × 100</code></dd>
+                  </div>
+                  <div class="calc-row calc-result">
+                    <dt>Result</dt>
+                    <dd>+18.4%</dd>
+                  </div>
+                </dl>
+                <p class="calc-note">Both values are read directly from your dataset’s revenue column — nothing else is involved.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PRIVACY ================= -->
+    <section class="section" id="privacy">
+      <div class="container privacy-inner">
+
+        <div class="privacy-copy reveal">
+          <p class="eyebrow">Privacy By Design</p>
+          <h2>Your Data. Your Control.</h2>
+          <p>
+            DataLensX is being built so that uploaded files are processed locally,
+            in memory, for the duration of your session — and temporary copies are
+            cleared when the analysis is finished. Permanent storage of your datasets
+            is avoided unless it is strictly necessary.
+          </p>
+          <p class="privacy-small">
+            The final architecture will document exactly where your file goes at each
+            step, so these promises stay checkable — not just marketing lines.
+          </p>
+        </div>
+
+        <div class="privacy-flow reveal d-2" aria-label="Lifecycle of an uploaded dataset">
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 16.5v2a2 2 0 002 2h11a2 2 0 002-2v-2"/></svg>
+            </span>
+            <div><h3>Upload</h3><p>Your file enters the current session.</p></div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="8" cy="17" r="1.6"/></svg>
+            </span>
+            <div><h3>Process</h3><p>Parsing and cleaning happen in memory.</p></div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+            </span>
+            <div><h3>Analyze</h3><p>Statistics and patterns are computed.</p></div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="flow-step">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 16v-3M12 16v-6M15 16v-4.5"/></svg>
+            </span>
+            <div><h3>Results</h3><p>Clean data, charts and insights appear.</p></div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="flow-step flow-step-final">
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2"/><path d="M6.5 7l1 12a2 2 0 002 1.8h5a2 2 0 002-1.8l1-12"/></svg>
+            </span>
+            <div><h3>Clear Temporary Data</h3><p>Temporary copies are discarded afterwards.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= UPLOAD CENTER (PHASE 1) ================= -->
+    <section class="section section-alt upload-section" id="upload">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="eyebrow">DataLensX Upload Center</p>
+          <h2>Bring Your Data. We&#8217;ll Do The&nbsp;Rest.</h2>
+          <p>Upload a CSV or Excel dataset and let DataLensX take care of the analysis.</p>
+        </header>
+
+        <div class="upload-layout">
+
+          <!-- Upload card -->
+          <div class="upload-panel glass reveal d-1">
+
+            <div class="dropzone-stage">
+              <input type="file" id="file-input" class="file-input-hidden"
+                     accept=".csv,.xlsx,.xls"
+                     aria-label="Choose a dataset file (CSV, XLS or XLSX, up to 10 MB)" />
+
+              <div class="dropzone" id="dropzone" role="button" tabindex="0"
+                   aria-label="Upload your dataset: drop a file here, or press Enter to browse">
+                <span class="dz-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 16.5v2a2 2 0 002 2h11a2 2 0 002-2v-2"/></svg>
+                </span>
+                <h3 class="dz-title">Upload Your Dataset</h3>
+                <p class="dz-msg" id="dz-msg">Drop your file here</p>
+                <span class="dz-or" aria-hidden="true">or</span>
+                <button type="button" class="btn btn-primary" id="browse-btn">Browse Files</button>
+                <p class="dz-hint">CSV &#8226; XLS &#8226; XLSX&ensp;&#183;&ensp;Maximum file size: 10 MB</p>
+              </div>
+
+              <article class="file-card anim-rise" id="file-card" hidden>
+                <span class="file-icon fi-csv" id="file-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>
+                </span>
+                <div class="file-meta">
+                  <p class="file-name" id="file-name"></p>
+                  <p class="file-sub"><span id="file-type"></span><span class="dot-sep" aria-hidden="true">&#183;</span><span id="file-size"></span></p>
+                  <p class="file-status ok" id="file-status">&#10003; File validated</p>
+                </div>
+                <div class="file-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="remove-btn">Remove</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="replace-btn">Replace</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="upload-message anim-rise" id="upload-message" role="status" aria-live="polite" hidden></div>
+
+            <div class="analyze-row anim-rise" id="analyze-row" hidden>
+              <button type="button" class="btn btn-primary btn-lg" id="analyze-btn">Analyze Dataset &#8594;</button>
+              <span class="phase-note analyze-note">Runs locally in your browser &#183; CSV, XLS &amp; XLSX accepted</span>
+            </div>
+
+            <div class="processing anim-rise" id="processing-box" hidden>
+              <p class="proc-line">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="processing-msg">Reading dataset...</span>
+              </p>
+              <div class="progress" role="img" aria-label="Analyzing your dataset locally">
+                <span class="progress-fill"></span>
+              </div>
+            </div>
+
+            <div class="privacy-note">
+              <p><span aria-hidden="true">&#128274;</span> <strong>Private Processing</strong> — Your file is processed locally in this frontend demo and is not uploaded to a server.</p>
+              <button type="button" class="link-btn" id="how-works-btn" aria-expanded="false" aria-controls="how-panel">How does this work?</button>
+              <div class="how-panel" id="how-panel" aria-hidden="true">
+                <div class="how-panel-inner">
+                  <p>In this frontend phase, DataLensX uses the browser&#8217;s File API to read and analyze the selected file locally. No upload request is made to a server, and nothing is stored permanently.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="formats-row">
+              <div>
+                <p class="fmt-label">Supported formats</p>
+                <div class="fmt-badges"><span class="fmt">CSV</span><span class="fmt">XLS</span><span class="fmt">XLSX</span></div>
+              </div>
+              <div>
+                <p class="fmt-label">Maximum size</p>
+                <span class="fmt">10 MB</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Pipeline steps -->
+          <aside class="upload-steps reveal d-2" aria-label="How DataLensX works">
+            <h3>How DataLensX Works</h3>
+            <ol class="usteps">
+              <li class="ustep active">
+                <span class="ustep-num" aria-hidden="true">01</span>
+                <div class="ustep-body">
+                  <h4>Upload</h4>
+                  <p>Drop your CSV or Excel file.</p>
+                </div>
+                <span class="ustep-badge">This phase</span>
+              </li>
+              <li class="ustep muted">
+                <span class="ustep-num" aria-hidden="true">02</span>
+                <div class="ustep-body">
+                  <h4>Clean</h4>
+                  <p>Data quality issues handled automatically.</p>
+                </div>
+              </li>
+              <li class="ustep muted">
+                <span class="ustep-num" aria-hidden="true">03</span>
+                <div class="ustep-body">
+                  <h4>Analyze</h4>
+                  <p>Statistics and patterns detected.</p>
+                </div>
+              </li>
+              <li class="ustep muted">
+                <span class="ustep-num" aria-hidden="true">04</span>
+                <div class="ustep-body">
+                  <h4>Visualize</h4>
+                  <p>Useful charts chosen for you.</p>
+                </div>
+              </li>
+              <li class="ustep muted">
+                <span class="ustep-num" aria-hidden="true">05</span>
+                <div class="ustep-body">
+                  <h4>Understand</h4>
+                  <p>Findings explained transparently.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="steps-note"><span aria-hidden="true">&#9678;</span> Next phases unlock automatically.</p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="section cta-section" id="cta">
+      <div class="container">
+        <div class="cta-card reveal">
+          <h2>Ready To Understand Your&nbsp;Data?</h2>
+          <p>Upload your dataset and let DataLensX do the analysis.</p>
+          <a href="#upload" class="btn btn-primary btn-lg">Start Analyzing →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="DataLensX home">
+          <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="logoGradF" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <rect width="34" height="34" rx="8" fill="url(#logoGradF)" opacity="0.18"/>
+            <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#logoGradF)" stroke-width="1.5"/>
+            <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#logoGradF)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+        </a>
+        <p class="footer-tagline">Private. Automatic. Transparent.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> DataLensX</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data-store.js"></script>
+<script src="js/xlsx-lite.js"></script>
+<script src="js/analyzer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

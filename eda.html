@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Data Analysis — DataLensX</title>
+  <meta name="description" content="DataLensX automatically visualizes your cleaned dataset: smart charts, prioritized insights and adaptive KPIs — zero manual configuration." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M8 22v-6M16 22V9M24 22v-9' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/eda.css" />
+</head>
+<body class="page-eda">
+
+  <!-- Header -->
+  <header class="dash-header glass">
+    <div class="container dash-header-inner">
+      <a class="brand" href="index.html" aria-label="DataLensX home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="edaLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="8" fill="url(#edaLogoGrad)" opacity="0.18"/>
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="7.5" fill="none" stroke="url(#edaLogoGrad)" stroke-width="1.5"/>
+          <path d="M10 23v-6M17 23V10M24 23v-9" stroke="url(#edaLogoGrad)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">DataLens<span class="brand-x">X</span></span>
+      </a>
+
+      <div class="dash-title-block">
+        <h1>DataLensX Intelligent Data Analysis</h1>
+        <p class="dash-file">
+          <strong id="eda-file-name">&mdash;</strong>
+          <span class="dot-sep" aria-hidden="true">&#183;</span>
+          <span id="eda-file-meta"></span>
+        </p>
+      </div>
+
+      <div class="dash-actions">
+        <a class="btn btn-ghost btn-sm" href="cleaning.html">&#8592; Data Cleaning</a>
+        <a class="btn btn-ghost btn-sm" href="index.html#upload">Upload New Dataset</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container eda-main">
+
+    <!-- Status hero -->
+    <section class="dcard status-hero" id="status-hero">
+      <p class="hero-check" id="status-icon" aria-hidden="true">&#10003;</p>
+      <div>
+        <h2 class="hero-title" id="status-title">Preparing analysis&hellip;</h2>
+        <p class="hero-sub" id="status-sub">Loading your cleaned dataset.</p>
+        <div class="status-chips" id="status-chips">
+          <span class="chip chip-ok" id="chip-cleaned"><span aria-hidden="true">&#10003;</span> Cleaned Dataset</span>
+          <span class="chip chip-ok" id="chip-ready"><span aria-hidden="true">&#10003;</span> Analysis Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="dcard">
+      <h2 class="sec-title">Executive Summary</h2>
+      <div class="exec-grid" id="exec-grid"></div>
+    </section>
+
+    <!-- Automatic KPI Cards -->
+    <section class="dcard" id="sec-kpi">
+      <h2 class="sec-title">Key Metrics</h2>
+      <p class="section-note">Selected automatically from your dataset &mdash; no configuration required.</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- Key Insights -->
+    <section class="dcard" id="sec-insights">
+      <h2 class="sec-title">DataLensX Insights</h2>
+      <p class="section-note">The most meaningful findings, ranked by statistical strength.</p>
+      <div class="insight-cards" id="insight-cards"></div>
+    </section>
+
+    <!-- Important Visualizations -->
+    <section class="dcard" id="sec-topviz">
+      <h2 class="sec-title">Important Visualizations</h2>
+      <p class="section-note">Chart types, axes and priorities were chosen automatically from your data.</p>
+      <div class="viz-grid" id="viz-top-grid"></div>
+    </section>
+
+    <!-- Relationships -->
+    <section class="dcard" id="sec-rel">
+      <h2 class="sec-title">Relationships</h2>
+      <p class="section-note">Pearson correlations between numeric variables. Relationships describe association, never causation.</p>
+      <ul class="find-list" id="rel-list"></ul>
+      <div class="viz-grid viz-sub" id="rel-charts"></div>
+    </section>
+
+    <!-- Distributions -->
+    <section class="dcard" id="sec-dist" hidden>
+      <h2 class="sec-title">Distributions</h2>
+      <p class="section-note">Value spreads for the most informative numeric variables.</p>
+      <div class="viz-grid viz-sub" id="dist-charts"></div>
+    </section>
+
+    <!-- Category Analysis -->
+    <section class="dcard" id="sec-cat" hidden>
+      <h2 class="sec-title">Category Analysis</h2>
+      <p class="section-note">Frequencies and group comparisons adapt to category cardinality.</p>
+      <div class="viz-grid viz-sub" id="cat-charts"></div>
+    </section>
+
+    <!-- Trends -->
+    <section class="dcard" id="sec-trends">
+      <h2 class="sec-title">Trends</h2>
+      <p class="section-note">Automatic date + numeric aggregation. Granularity is chosen from the date range.</p>
+      <ul class="find-list" id="trend-list"></ul>
+      <div class="viz-grid viz-sub" id="trend-charts"></div>
+    </section>
+
+    <!-- Outliers -->
+    <section class="dcard" id="sec-outliers">
+      <h2 class="sec-title">Outliers</h2>
+      <p class="section-note">IQR method on cleaned data. Potential outliers are reported only &mdash; nothing was removed.</p>
+      <p class="empty-note" id="outl-empty" hidden>No potential outliers were detected in any numeric variable.</p>
+      <div class="tbl-wrap" id="outl-wrap" hidden>
+        <table class="tbl">
+          <thead><tr><th scope="col">Variable</th><th scope="col" class="num">Q1</th><th scope="col" class="num">Q3</th><th scope="col" class="num">IQR</th><th scope="col" class="num">Lower Bound</th><th scope="col" class="num">Upper Bound</th><th scope="col" class="num">Outliers</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody id="outl-body"></tbody>
+        </table>
+      </div>
+      <div class="viz-grid viz-sub" id="outl-charts"></div>
+    </section>
+
+    <!-- Statistical Highlights -->
+    <section class="dcard" id="sec-stats">
+      <h2 class="sec-title">Statistical Highlights</h2>
+
+      <h3 class="sub-title">Dataset Profile</h3>
+      <p class="section-note" id="profile-note"></p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col" class="num">Missing</th><th scope="col" class="num">Unique</th><th scope="col">Cardinality</th><th scope="col">Notes</th></tr></thead>
+          <tbody id="profile-body"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Numeric Variables</h3>
+      <p class="empty-note" id="stat-num-empty" hidden>No suitable numeric variables were found.</p>
+      <div class="tbl-wrap stat-scroll" id="stat-num-wrap" hidden>
+        <table class="tbl">
+          <thead><tr><th scope="col">Variable</th><th scope="col" class="num">Count</th><th scope="col" class="num">Mean</th><th scope="col" class="num">Median</th><th scope="col" class="num">Min</th><th scope="col" class="num">Max</th><th scope="col" class="num">Range</th><th scope="col" class="num">Std Dev</th><th scope="col" class="num">Variance</th><th scope="col" class="num">Q1</th><th scope="col" class="num">Q3</th><th scope="col" class="num">IQR</th></tr></thead>
+          <tbody id="stat-num-body"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Categorical Variables</h3>
+      <p class="empty-note" id="stat-cat-empty" hidden>No suitable categorical variables were found.</p>
+      <div class="tbl-wrap" id="stat-cat-wrap" hidden>
+        <table class="tbl">
+          <thead><tr><th scope="col">Variable</th><th scope="col" class="num">Categories</th><th scope="col">Most Frequent</th><th scope="col" class="num">Share</th><th scope="col">Least Frequent</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody id="stat-cat-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Continue -->
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" id="cta-dashboard" href="dashboard.html">Explore Dashboard &#8594;</a>
+      <a class="btn btn-ghost" href="cleaning.html">&#8592; Review Cleaning Steps</a>
+    </div>
+
+    <p class="dash-footer-note">&#128274; All analysis happens locally in your browser &#8212; your data never leaves this device.</p>
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/eda.js"></script>
+  <script src="js/eda-viz.js"></script>
+</body>
+</html>

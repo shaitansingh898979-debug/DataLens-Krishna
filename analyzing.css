@@ -1,0 +1,229 @@
+/* ==========================================================================
+   DataLensX — analyzing.css (Phase 2)
+   Full-screen analysis pipeline page.
+   ========================================================================== */
+
+body.page-analyzing {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow-x: clip;
+}
+
+.az-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.az-glow-a {
+  width: 460px;
+  height: 460px;
+  top: -140px;
+  right: -100px;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.az-glow-b {
+  width: 420px;
+  height: 420px;
+  bottom: -160px;
+  left: -110px;
+  background: rgba(139, 92, 246, 0.13);
+}
+
+.analyzing-screen {
+  position: relative;
+  width: min(600px, 100%);
+}
+
+.analyzing-card {
+  border-radius: var(--radius-lg);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  animation: riseIn 0.6s var(--ease) both;
+}
+
+.az-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.az-title {
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  margin-bottom: 1.4rem;
+  transition: color 0.4s var(--ease);
+}
+
+.analyzing-card.done .az-title {
+  color: var(--success);
+}
+
+/* File chip */
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 1.6rem;
+  min-width: 0;
+}
+
+.file-chip svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.file-chip-meta {
+  min-width: 0;
+}
+
+.file-chip-meta strong {
+  display: block;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-chip-meta span {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+/* Progress block */
+.progress-block {
+  margin-bottom: 1.6rem;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.progress-step-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.progress-percent {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.15);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--grad-accent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  transition: width 0.25s linear;
+}
+
+.spinner-sm {
+  width: 15px;
+  height: 15px;
+  border-width: 2px;
+}
+
+.analyzing-card.done .spinner {
+  display: none;
+}
+
+/* Step list */
+.az-steps {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+.az-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.88rem;
+  color: var(--text-faint);
+  transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.az-step::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.az-step.active {
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.07);
+}
+
+.az-step.active::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.az-step.done {
+  color: var(--text-muted);
+}
+
+.az-step.done::before {
+  border-color: transparent;
+  background: var(--success);
+}
+
+.az-step.done::after {
+  content: "\2713";
+  position: absolute;
+  left: 0.62rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0.72);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #06281c;
+}
+
+.az-footnote {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
